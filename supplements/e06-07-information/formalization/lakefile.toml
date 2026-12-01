@@ -1,0 +1,12 @@
+name = "CloneSmallSupplement"
+version = "1.0.0"
+defaultTargets = ["CloneSmallSupplement"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "CloneSmallSupplement"
+roots = ["Broom.Model", "Broom.Tree", "ExtensionCloneBirth", "ExtensionCloneEntropy", "ExtensionCloneSmall", "ExtensionEvolution", "ExtensionExtrema", "WeightedBroom"]

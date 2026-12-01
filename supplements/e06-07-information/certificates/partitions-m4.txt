@@ -1,0 +1,3 @@
+m=4 B: 70 counts, 14 classes, 0 divided by (F,C), 14 refined classes
+m=4 base: 70 counts, 30 classes, 3 divided by (F,C), 35 refined classes
+m=4 base+J: 70 counts, 36 classes, 0 divided by (F,C), 36 refined classes

@@ -1,0 +1,26 @@
+t=16 sample=8
+model        E[B]      E[F]  E[C|split]   Pr(no split)   Pr(c,d>0)  Pr(b>half)
+neutral     0.291130   0.368584   0.792133   0.365918   0.104374   0.288095
+sweep       0.236036   0.347148   0.681740   0.368080   0.234121   0.018528
+coexist     0.384563   0.451493   0.838368   0.261184   0.123668   0.208435
+replace     0.448629   0.552097   0.809232   0.244143   0.134799   0.403554
+radiate     0.305750   0.380072   0.794483   0.341415   0.138717   0.237473
+observation    MAP accuracy   information (bits)
+B              0.30891646     0.12906368
+FC             0.30891646     0.12906368
+base           0.33638291     0.16237582
+base+B         0.37180679     0.24169229
+base+FC        0.37180679     0.24169229
+base+J         0.37098244     0.24048875
+base+J+FC      0.37518321     0.25088306
+
+neutral/sweep TV(FC)=0.22577634
+neutral/coexist TV(FC)=0.17620762
+neutral/replace TV(FC)=0.26267737
+neutral/radiate TV(FC)=0.08890465
+sweep/coexist TV(FC)=0.36413055
+sweep/replace TV(FC)=0.39788297
+sweep/radiate TV(FC)=0.22681343
+coexist/replace TV(FC)=0.20477558
+coexist/radiate TV(FC)=0.16051066
+replace/radiate TV(FC)=0.27688873

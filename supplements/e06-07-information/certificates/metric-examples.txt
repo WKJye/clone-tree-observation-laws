@@ -1,0 +1,6 @@
+five leaves, weights (2, 1, 1), (0, 1, 3), c=2: Rao=88/25; F,C,B=50/53,97987/105000,97987/111300
+five leaves, weights (0, 1, 3), (2, 1, 1), c=2: Rao=88/25; F,C,B=449/477,880951/942900,880951/1001700
+five leaves, weights (0, 1, 3), (0, 2, 2), c=1: Rao=100/27; F,C,B=1,30109183/32319000,30109183/32319000
+five leaves, weights (0, 2, 2), (0, 1, 3), c=1: Rao=100/27; F,C,B=1,10025707/10773000,10025707/10773000
+rerooting, equal-product contrasts and undefined conditional scores verified
+four-leaf shape and length-scale converse examples verified

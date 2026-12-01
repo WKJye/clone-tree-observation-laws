@@ -1,0 +1,160 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,booktabs,geometry}
+\geometry{margin=.9in}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Information Gains and Five Finite-Population Mechanisms for Branching Balance},pdfauthor={KJye Wang}}
+\makeatletter\let\tableinput\@@input\makeatother
+\newtheorem{proposition}{Proposition}[section]
+\newcommand{\B}{B_\star}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\na}{\bot}
+\title[Information gains for branching balance]{Information gains and five finite-population mechanisms for branching balance}
+\author{KJye Wang}
+\date{Supplement 1.0.0 to \emph{Identifiability, Information Loss, and Sampling Laws for Stopped Clone Trees}, 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much does a rooted branching balance score add to conventional tree summaries? Two abundance assignments on the same five-leaf ultrametric tree have equal branch-abundance profiles and equal entropy balance, yet different branching balance. We then enumerate observation laws under neutral drift, a selective sweep, frequency-dependent coexistence, lineage replacement and radiation on a common five-node tree. With eight individuals and equal model priors, the balance components add 0.07932 bits at update 16 beyond a conventional six-variable baseline, and 0.01039 bits once entropy balance is included. Sampling four individuals makes the latter gain exactly zero, even at two successive observations. We give the transition and observation kernels, rational certificates for the examples, and the limits of inference under these designs.
+\end{abstract}
+
+\section{A rooted score and a comparison experiment}
+An abundance is the fraction $p_i$ of individuals at vertex $i$ itself. Positive mass can persist at an ancestral vertex after it has produced daughters. For two distinct vertices of a rooted tree with positive edge lengths, let
+\[
+ w_{ij}=p_i p_j \sum_z p_z
+ \frac{2d(i,j)}{d(i,j)+d(i,z)+d(j,z)},\qquad W=\sum_{i<j}w_{ij}.
+\]
+Write $i\parallel j$ when neither is ancestral to the other. For such a pair, $a_{ij},b_{ij}$ are the masses of the two child subtrees containing the pair at its most recent common ancestor. Define
+\[
+ W_s=\sum_{\substack{i<j\\i\parallel j}} w_{ij},\quad
+ N=\sum_{\substack{i<j\\i\parallel j}} w_{ij}\frac{4a_{ij}b_{ij}}{(a_{ij}+b_{ij})^2},
+ \qquad F=\frac{W_s}{W},\quad C=\frac N{W_s},\quad \B=\frac NW .
+\]
+Only positive-mass pairs enter these sums. $F$ measures the fraction of pair weight at true splits and $C$ the balance conditional on such a split. At $W_s=0$, set $\B=F=0$ and record $C=\na$ as an observed category. For $W_s>0$, $\B=FC$. Leaf-only support of size at least two gives $F=1$. The normalization satisfies $3W=1-\sum_i p_i^3$. Indeed, for any three sampled vertices, the three cyclic distance ratios sum to two unless all coincide, when set them to zero. Each unordered endpoint pair occurs in both orders. These definitions and their deterministic robustness theory were archived in \cite{p07}.
+
+For a mechanism label $H$, standard features $Y$ and extra features $Z=(F,C)$, optimal expected base-two log loss decreases by $I(H;Z\mid Y)$. This follows by minimizing conditional cross-entropy at the true posterior and subtracting the conditional entropies. If $k$ models have equal prior and $p_i(v)=\PP(V=v\mid H=i)$, their optimal classification accuracy and information are
+\begin{equation}\label{eq:map}
+ A(V)=\frac1k\sum_v\max_i p_i(v),\qquad
+ I(H;V)=\frac1k\sum_{i,v}p_i(v)\log_2\frac{kp_i(v)}{\sum_jp_j(v)} .
+\end{equation}
+Zero terms contribute zero. At each atom, the largest posterior gives the first expression; substituting the mixture law in mutual information gives the second. With two equal priors $A=(1+\mathrm{TV})/2$. Distinct scores on two known trees establish a possible gain. Its size for stochastic mechanisms depends on their observation laws. Earlier work followed tree indices over simulated evolutionary histories and classified simulated tree shapes and generating processes using balance and diversity \cite{manoj,verity}. Here we evaluate specified finite laws directly.
+
+\section{What the rooted pair weights retain}\label{sec:det}
+The edge profile below is the multiset of (parent height, edge length, downstream mass), with vertex labels removed. Sackin denotes the sum of terminal topological depths, Colless the sum of absolute differences of the child leaf counts. Faith PD is the length of the rooted span of the support. Ordered Rao diversity is $Q=\E d(X,Y)=2\sum_e\ell_es_e(1-s_e)$, by counting the two directions of crossing each edge of mass $s_e$.
+
+\begin{proposition}\label{prop:five}
+On a fixed five-leaf ultrametric tree, the unlabeled edge profile, abundance multiset, Sackin, Colless, Faith PD, $Q$, and the entropy balances $J^1,J^{1c}$ together can leave all three of $F,C,\B$ undetermined. With mass restricted to contemporaneous leaves the edge profile and all phylogenetic Hill diversities can leave $\B=C$ undetermined.
+\end{proposition}
+\begin{proof}
+Use $((a,b)_x,(c,(d,e)_z)_y)_r$. Edges $rx$ and $yc$ have length two and the other six have length one, so all leaves have height three. In Table~\ref{tab:five} entries in the first two columns are own counts in vertex order; $r,y$ have zero count. Normalize each row by its total. For the first two rows the child subtrees at $x,z$ each contain four individuals. Swapping their triples fixes the upstream edge masses. The four terminal edges below $x,z$ occupy the same height interval and exchange their masses. Thus the edge profile, the vertex count multiset and the multiset of local own counts and child totals are fixed. The first implies equality for edge-additive metrics such as the whole BWPD family \cite{bwpd}; the last implies equality for the local entropy sums and denominators defining $J^1,J^{1c}$ \cite{lemant}. Both profiles give $Q=88/25$. Sackin, Colless and Faith PD are $12,2,10$.
+\begin{table}[ht]
+\caption{Exact values from the pair and third-vertex sums.}\label{tab:five}
+\centering\small
+\begin{tabular}{cccccc}\toprule
+$(x,a,b)$ & $(z,d,e)$ & $c$ & $F$ & $C$ & $\B$\\\midrule
+$(2,1,1)$ & $(0,1,3)$ & 2 & $50/53$ & $97987/105000$ & $97987/111300$\\
+$(0,1,3)$ & $(2,1,1)$ & 2 & $449/477$ & $880951/942900$ & $880951/1001700$\\
+$(0,1,3)$ & $(0,2,2)$ & 1 & $1$ & $30109183/32319000$ & $30109183/32319000$\\
+$(0,2,2)$ & $(0,1,3)$ & 1 & $1$ & $10025707/10773000$ & $10025707/10773000$\\\bottomrule
+\end{tabular}
+\end{table}
+For the last two rows the same interchange preserves the edge profile, now with $Q=100/27$. For these contemporaneous leaves it also preserves phylogenetic Hill diversity of each order \cite{hill}. Substitution in $w_{ij}$ and the three sums gives the displayed fractions. The accompanying rational verifier sums over every pair and checks the edge and node profile equalities. If the masses are supplied on \emph{named} edges of the known tree, subtracting the child subtree masses from each vertex's subtree mass recovers its own mass, including at the root whose total is one.
+\end{proof}
+The first two rows give two equally likely deterministic hypotheses for which the common baseline attains accuracy $1/2$, while the additional score attains one and contributes one bit.
+
+\begin{proposition}\label{prop:ambiguity}
+The total score can hide different component values; the component pair can hide scale, tree shape, lineage identity, and post-split branching times. The choice of root can change the total on a fixed unrooted abundance metric.
+\end{proposition}
+\begin{proof}
+Consider a root with two leaves. At leaf masses $(1/6,5/6)$ the triple $(F,C,\B)$ is $(1,5/9,5/9)$. Assign masses $1/5,2/5,2/5$ to the root and leaves instead. The only split pair has $w=4/25$, as the root is on its path. Now $W=36/125$ and $(F,C,\B)=(5/9,1,5/9)$.
+
+On the unit unrooted three-edge star let $(p_A,p_B,p_C)=(1/2,1/4,1/4)$. Placing the root at the midpoint of the $A$ edge gives equal child masses at every split. Placing it on the $B$ edge gives local evenness $3/4$ for pairs involving $B$ and $8/9$ for the remaining pair. For endpoints $i,j$ the mean distance ratio equals $1-p_k/3$, where $k$ is the remaining leaf. Summation gives $(1,1,1)$ and $(1,196/243,196/243)$ respectively. Both placements have Faith PD $=3$, $Q=5/4$, Sackin $=5$ and Colless $=1$.
+
+A common positive edge-length multiplier cancels from every three-point ratio, whereas PD and $Q$ scale linearly. In any full binary tree, put mass $2^{-d_i}$ on each leaf of topological depth $d_i$. Each split divides total mass equally by induction, giving $(1,1,1)$ independently of the topology. The balanced four-leaf tree and the comb have Sackin values eight and nine, and Colless zero and three. In a binary radiation where each parent divides equally and all subsequent divisions conserve each ancestral subtree total, the score path therefore jumps from $(0,\na,0)$ to $(1,1,1)$ at the first split and stays there. Identical first-split distributions give identical whole score-path laws even with different later hazards. A first-split hazard $h$ gives survival $\exp(-\int_0^t h(u)\,du)$.
+
+If all occupied vertices are on one ancestral chain, $W_s=0$ even during replacement. For two sister leaves with shares $(x,1-x)$ and positive masses the triple is $(1,b,b)$ with $b=4x(1-x)$. Exchanging the two labels leaves the path of triples unchanged. For directional selection $\dot x=sx(1-x)$ this gives $\dot b=sb(1-2x)$ and $x(t)=[1+(x(0)^{-1}-1)e^{-st}]^{-1}$. A sweep beginning below one half first raises and then lowers the score. At absorption one uses the monomorphic convention.
+\end{proof}
+
+\section{Five finite population laws}\label{sec:laws}
+All five experiments share the rooted unit-length tree $r\to\{a,b\}$ and $a\to\{c,d\}$. Own counts start at $(2,3,3,0,0)$ in order $(r,a,b,c,d)$. A Moran update \cite{moran} preserves population $M=8$. With counts $n_i$ and fitness $f_i$, choose the parent proportional to $n_i f_i$ and independently replace a uniformly chosen individual among the original eight. An $a$ parent, when an unseen daughter remains, creates a uniformly chosen unseen daughter with probability $1/3$; otherwise the newborn inherits its parent's type. Remember all daughters ever created. Each can originate only once.
+
+Let $G=\{a,c,d\}$ and fix $s=3$ except in the strength comparison. Neutral drift has $f_i=1$. In a \emph{sweep} members of $G$ have fitness $1+s$ and all others have fitness one. \emph{Replacement} uses that same rule for the first eight updates; the advantage then switches to $b$ alone. \emph{Coexistence} partitions the types into $G$ and $\{r,b\}$. \emph{Radiation} partitions them into $\{r,a,b\},\{c\},\{d\}$. The latter two rules assign $f_i=1+s(1-q_i)$ where $q_i$ is the current fraction of the ecological group of $i$.
+
+\begin{proposition}\label{prop:mechanisms}
+The sweep and replacement processes have the same complete path law through update eight. Coexistence has restoring drift of the $G$ fraction toward one half in the interior. In radiation, after the two origins, the deterministic frequency drift decreases the sum of squared ecological shares unless the occupied shares are equal. Each finite model eventually reaches an absorbing monomorphic state almost surely.
+\end{proposition}
+\begin{proof}
+Identical initial conditions and transition kernels imply the path-law statement by induction. For the $G$ share $x$, daughter creation preserves group membership. The expected increment is the difference between the parent and victim group probabilities, divided by $M$, giving $sx(1-x)(1-2x)/(M\bar f)$ with mean fitness $\bar f$. For radiation after both origins, the mean drift in time units of $M$ updates is $\dot q_j=q_j(f_j-\bar f)/\bar f$. Hence
+\[
+ \frac{d}{dt}\sum_jq_j^2=-\frac{2s}{\bar f}
+ \left[\sum_j q_j^3-\left(\sum_jq_j^2\right)^2\right].
+\]
+The bracket is a variance under weights $q_j$. In the finite stochastic chain a non-$a$ occupant can copy itself and replace each other individual in at most $M-1$ steps. If only $a$ is present and still has an unused daughter, that daughter can first arise and then fix in at most $M$ steps total. All moves have positive probability; a monomorphic $a$ state with both daughters used is absorbing. After the environmental switch there are finitely many states, so there is a positive uniform lower bound for absorption in a block of $M$ updates. Iterating bounds the probability of nonabsorption by a geometric tail. Thus $\B,F$ tend to zero and $\PP(C=\na)$ tends to one.
+\end{proof}
+Coexistence here describes a restoring force before absorption. The open two-source diffusion with persistent immigration and the growing-population rare and fixed mutation limits have different assumptions and are treated in \cite{p05}.
+
+\section{Enumerating observations}\label{sec:enum}
+Let $u=(n,D)$ consist of counts and the set $D\subseteq\{c,d\}$ of daughters ever created. Let $b_{ij}(D)$ be the newborn label probability given parent $i$, as above, and let $D'(i,j,D)$ update the origin set. With $e_j$ a coordinate vector, add
+\[
+ \frac{n_if_i}{\sum_\ell n_\ell f_\ell}\, b_{ij}(D)\,\frac{n_k}{M}
+\]
+to the transition to $(n+e_j-e_k,D'(i,j,D))$ for every parent $i$, child $j$ and victim $k$. Starting at the initial state, multiply the law by these kernels, then apply the sample kernel
+\[
+ S_m(y\mid n)=\binom{M}{m}^{-1}\prod_i\binom{n_i}{y_i},\qquad \sum_i y_i=m .
+\]
+At two observation times, retain the first draw as a label, propagate its joint mass with the unchanged population to the second time and apply $S_m$ again. Draws are nondestructive and conditionally independent given the process. This procedure enumerates all realizations by the law of total probability. Push forward the count law by the features and apply \eqref{eq:map}. We calculate probabilities and feature partitions using rational/integer arithmetic and evaluate logarithms in bits numerically. No estimated event frequencies or Monte Carlo standard errors enter these values.
+
+The baseline $L$ records the number of occupied clones, terminal count, Sackin, Colless, rooted PD and ordered $Q$. For the terminal and topological summaries we suppress unary vertices of the observed rooted span. To compute $J^1$ on the unsuppressed tree, let the positive child subtree counts at $v$ be $k_j$ with sum $k(v)$. Sum $k(v)\log_2 k(v)-\sum_j k_j\log_2 k_j$ over binary splits, and divide by the sum of $k(v)$ over all vertices including unary vertices. Set an empty ratio to zero. Exact equality of $J^1$ values can be determined from the rational coefficients of $\log_2 p$ for primes $p=2,3,5,7$. Clearing denominators and using unique factorization proves this comparison for counts up to eight.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.90\linewidth]{figures/trajectories.pdf}
+\caption{Full-census laws from the common starting state. The conditional mean in panel (c) averages over realizations where $C$ exists.}\label{fig:paths}
+\end{figure}
+At the initial census, all five models have $\B=12/25$. The time courses in Figure~\ref{fig:paths} separate after the kernels begin to differ. At update 16 replacement has mean score $0.4486$, compared with $0.2360$ under continued sweep and $0.1929$ for replacement sixteen updates later. At update 32 both daughters survive with probability $0.0970$ under radiation and $0.0461$ under drift; $b$ holds a majority with probability $0.7006$ under replacement and $0.0105$ under sweep. Table~\ref{tab:mech} records the probability of losing the split observation when the sample size falls. For example the neutral four-individual observation after just one update already has eight distinct score triples: the probability of no observed split is $41/224$, while the atoms $(\B,F,C)=(32/81,4/9,8/9)$ and $(1,1,1)$ have probabilities $981/2240$ and $513/4480$.
+
+\begin{table}[ht]
+\caption{Update 16. The first four numerical columns use the full census.}\label{tab:mech}
+\centering\small\begin{tabular}{lccccc}\toprule
+Model & $\E\B$ & $\E F$ & $\E(C\mid C\ne\na)$ & $\PP(C=\na)$ & $\PP_4(C=\na)$\\\midrule
+\tableinput tables/mechanisms.tex
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Information gains depend on the observation}\label{sec:info}
+\begin{table}[ht]
+\caption{Optimal five-class accuracy, with mutual information in bits in parentheses. Priors are equal and chance accuracy is $1/5$. The panel uses four individuals per occasion.}\label{tab:info}
+\centering\small\begin{tabular}{lccc}\toprule
+Features & Census, $t=16$ & Four, $t=16$ & Panel, $t=8,16$\\\midrule
+\tableinput tables/information.tex
+\bottomrule\end{tabular}
+\end{table}
+At full census, adding $(F,C)$ to $L$ gives $0.07932$ bits, or $0.01039$ bits after adding $J^1$ to the baseline (Table~\ref{tab:info}). The latter gain vanishes exactly at sample size four. Among its $\binom84=70$ weak compositions of four individuals into five labels, $L$ has 30 classes, three divided by $(F,C)$. None of the 36 classes of $(L,J^1)$ is divided. Thus $(F,C)$ is a function of that baseline for \emph{every} four-individual observation, including each coordinate of the two-time panel. For eight individuals there are $\binom{12}4=495$ compositions; ten of 244 classes of $(L,J^1)$ split. The exact $\B$ alone determines $(F,C)$ on both finite grids: none of its 14 and 164 classes, respectively, splits. Exhaustion over count vectors establishes these finite statements independently of the model priors. Proposition~\ref{prop:ambiguity} shows why a general inversion from $\B$ fails.
+
+For a full census at update 16, $\mathrm{TV}(F,C)=0.39788$ between sweep and replacement and $0.08890$ between drift and radiation. Optimal equal-prior binary accuracies are $0.69894$ and $0.54445$. At update 32 the five-way full-census accuracy using $(F,C)$ is $0.24112$, $0.29352$ and $0.31666$ for $s=1,3,6$; if $s=0$ all five kernels coincide.
+
+Suppose $Q,J^1,\B,F,C$ are rounded to the nearest multiple of $h$, with half-steps rounded upward. Counts, topological quantities, integer PD and $\na$ stay unchanged. Table~\ref{tab:grid} compares the rounded $(L,J^1)$ baseline to its refinement by rounded components. Clearing prime-exponent denominators gives an exact comparison at a rational $J^1$ bin boundary. At $m=8$ and $h=0.05$, adding rounded $(F,C)$ to a baseline already including rounded $\B$ increases information from $0.24955$ to $0.24966$ bits at the same accuracy $0.37494$. Scores that coincide only after rounding can alter inference differently from genuinely equal scores.
+\begin{table}[ht]
+\caption{Effect of measurement resolution at update 16. $\Delta I$ denotes conditional gain in bits.}\label{tab:grid}
+\centering\small\begin{tabular}{ccccc}\toprule
+$m$ & $h$ & Baseline accuracy & With $F,C$ & $\Delta I$\\\midrule
+\tableinput tables/grid.tex
+\bottomrule\end{tabular}
+\end{table}
+
+\section*{Availability and scope}
+This supplement to \cite{p06} contains the exact-state programs, all twelve verification outputs, the integer-time figure generator and this manuscript. The finite five-model experiments concern a single rooted tree, known parameters and explicit priors. Their performance on independent biological data has not been evaluated. A separate Lean module certifies a complementary three-cell result for the pure-birth model of \cite{p05}. Starting from one cell and marking each birth with probability $p$, the entropy score at three cells is one exactly when both births are marked and the original cell produces both daughters. This event has probability $p^2/2$. The other shapes have zero score. The variance is $(p^2/2)(1-p^2/2)$. The supplement supplies written arguments and reproducible computations for the five-model laws and information gains. AI assisted the original derivations and programs and the present English exposition and checks. Independent specialist review has not been recorded.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{99}\raggedright
+\bibitem{hill} A. Chao, C.-H. Chiu and L. Jost, Phylogenetic diversity measures based on Hill numbers (2010). \href{https://doi.org/10.1098/rstb.2010.0272}{doi:10.1098/rstb.2010.0272}.
+\bibitem{lemant} J. Lemant, C. Le Sueur, V. Manojlovi\'c and R. Noble, Robust, universal tree balance indices, \emph{Systematic Biology} 71 (2022), 1210--1224. \href{https://doi.org/10.1093/sysbio/syac027}{doi:10.1093/sysbio/syac027}.
+\bibitem{manoj} V. Manojlovi\'c, Mathematical classification of the modes of tumour evolution, doctoral thesis, City, University of London (2023), Chapter 3. \href{https://openaccess.city.ac.uk/id/eprint/33094/}{University repository}.
+\bibitem{bwpd} C. O. McCoy and F. A. Matsen IV, Abundance-weighted phylogenetic diversity measures distinguish microbial community states and are robust to sampling depth, \emph{PeerJ} 1 (2013), e157. \href{https://doi.org/10.7717/peerj.157}{doi:10.7717/peerj.157}.
+\bibitem{moran} P. A. P. Moran, Random processes in genetics, \emph{Mathematical Proceedings of the Cambridge Philosophical Society} 54 (1958), 60--71. \href{https://doi.org/10.1017/S0305004100033193}{doi:10.1017/S0305004100033193}.
+\bibitem{verity} K. Verity, Mathematical theory of tumour evolutionary modes, doctoral thesis, City St George's, University of London (2026), Chapter 5. \href{https://openaccess.city.ac.uk/id/eprint/37211/}{University repository}.
+\bibitem{p05} K. Wang, Balance laws for growing clone trees at a population hitting time, Version 0.1 (2026). \href{https://doi.org/10.5281/zenodo.24727101}{doi:10.5281/zenodo.24727101}.
+\bibitem{p06} K. Wang, Identifiability, information loss, and sampling laws for stopped clone trees, Version 0.1 (2026). \href{https://doi.org/10.5281/zenodo.24727195}{doi:10.5281/zenodo.24727195}.
+\bibitem{p07} K. Wang, Pruning limits and robust branch balance on weighted rooted trees, Version 0.1 (2026). \href{https://doi.org/10.5281/zenodo.24727272}{doi:10.5281/zenodo.24727272}.
+\end{thebibliography}
+\end{document}

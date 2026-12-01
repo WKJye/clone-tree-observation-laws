@@ -1,0 +1,6 @@
+'Research.Evolution.Shape.tip_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Evolution.Shape.single_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Evolution.Shape.double_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Evolution.Shape.sister_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Evolution.Shape.three_cell_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.Evolution.Shape.three_cell_variance' depends on axioms: [propext, Classical.choice, Quot.sound]

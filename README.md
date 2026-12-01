@@ -44,3 +44,7 @@ KJye Wang. *Identifiability, Information Loss, and Sampling Laws for Stopped Clo
 GitHub maintains the report and its reproducible materials. Stable editions are archived on Zenodo. Cite the version DOI for the edition used. Substantive revisions use Zenodo’s new-version feature and receive a version DOI in the same series. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
 
 Wang, KJye (2026). *Identifiability, Information Loss, and Sampling Laws for Stopped Clone Trees* (Version 0.1). Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24727195) · [All versions](https://doi.org/10.5281/zenodo.24727194) · [Archived files](https://zenodo.org/records/24727195)
+
+## Supplement on branching balance
+
+*Information Gains and Five Finite-Population Mechanisms for Branching Balance* adds exact finite observation laws, component-wise information gains and matched-tree counterexamples. Its accompanying formal archive also supplies the three-cell pure-birth score law and variance. [Supplement paper and reproduction files](supplements/e06-07-information/) · [Supplement 1.0.0 release](https://github.com/WKJye/clone-tree-observation-laws/releases/tag/supplement-e06-07-v1.0.0)

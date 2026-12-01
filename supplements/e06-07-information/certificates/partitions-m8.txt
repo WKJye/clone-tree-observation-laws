@@ -1,0 +1,3 @@
+m=8 B: 495 counts, 164 classes, 0 divided by (F,C), 164 refined classes
+m=8 base: 495 counts, 128 classes, 54 divided by (F,C), 251 refined classes
+m=8 base+J: 495 counts, 244 classes, 10 divided by (F,C), 254 refined classes

@@ -29,3 +29,7 @@ GitHub first published this repository on 2026-12-01T18:13:44Z (UTC). The archiv
 ## Related research records
 
 [Evolution up to the population hitting time](https://github.com/WKJye/clone-tree-evolution-limits/commit/7c190152c5d5c29af2567e82ceff0ef0abc7559a)
+
+## E06-07 supplement 1.0.0
+
+The supplement publishes the finite five-model comparison and matched-tree information results from committed research source `d351da7e89af23a164b573d0624170869d1a4b00`. A separate eight-module Lean project contains the three-cell entropy-score law for the pure-birth model. The release supplies a standalone PDF, a scoped ZIP and their SHA-256 manifest. [Evidence mapping](../supplements/e06-07-information/verification/evidence.md) · [Tagged release, files and public UTC timestamp](https://github.com/WKJye/clone-tree-observation-laws/releases/tag/supplement-e06-07-v1.0.0)

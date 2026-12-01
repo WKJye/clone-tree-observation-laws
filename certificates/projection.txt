@@ -1,0 +1,6 @@
+target=4 sample=3 steps=5 terminal_projection_states=1268
+success=736009/1475469 hit_by_cutoff=370763/944784 omitted_success=5493341267/51629611248
+conditional_mean=[0.069030141485, 0.282327113007]
+conditional_second_moment=[0.065859336182, 0.279156307703]
+conditional_variance=[0.000000000000, 0.250000000000]
+conditional_cdf(0)=[0.712297394180, 0.925594365702]

@@ -1,0 +1,109 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.6in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\raggedbottom
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\TV}{\operatorname{TV}}
+\title[Observation laws for stopped clone trees]{Identifiability, Information Loss, and Sampling Laws for Stopped Clone Trees}
+\author{KJye Wang}
+\date{Preprint --- Version 0.1}
+\keywords{Birth--death process, Fisher information, identifiability, marked branching process, sampling without replacement, tree balance}
+\begin{document}
+\begin{abstract}
+A population of dividing cells defines a rooted tree of clones, and a
+study can retain its full history, its terminal balance, or only the
+ancestry of a cell sample. We compare the laws of these observations
+at the first attainment of a fixed population size. A fully observed
+successful history identifies the mutation channels and all clocked
+rates up to a common birth--death interchange when the death-to-birth
+ratio is constant. At three cells we derive a rational generating function
+for the entire balance law and exhibit neutral and selective models with
+identical distributions. In explicit selection experiments we quantify
+the information lost under endpoint, score and read-count observations,
+including an exact test under an unknown mutation probability. For each
+fixed cell sample size an ordered-tuple recursion determines its restricted
+clone-tree law. For two cells it reduces further to a finite resolvent
+giving exact probabilities on any prescribed rational grid.
+\end{abstract}
+\maketitle
+\section{Experiments and sampling conventions}
+A cell genealogy records all cell divisions. A clone tree introduces a
+vertex only when a new clone is founded. Cells of that clone can still
+be present at internal vertices. A scalar summary discards much of this
+information. As a consequence, the ability to distinguish two growth
+mechanisms depends both on the event defining the cohort and on what is
+recorded about each of its members. Tree balance has been used in
+models of tumour evolution \cite{noble}, and empirical work has examined
+the detection of branching-rate heterogeneity after lineage reconstruction
+\cite{gao}. We study specified observation laws in a finite stochastic
+model. The results concern identifiability and power within that model.
+
+There are $K<\infty$ known types. Start with one cell of known type $i_0$.
+A cell of type $i$ gives birth at rate $b_i$ and dies at rate $d_i$.
+Birth preserves its parent. With probability $1-u_i$ the new cell belongs
+to the same clone. Otherwise it founds a new clone of type $j$ with
+probability $P_{ij}$, where $P$ is row-stochastic. A mutation to the
+parent's type still founds a separate clone. The process stops at the
+first visit to size zero or $N$, with $H$ denoting arrival at $N$.
+Unless stated otherwise its observation law is conditional on $H$.
+A cell dies individually. Extinct branches with no surviving descendants
+are deleted. Every ancestor of a retained clone remains, even when its
+own observed count is zero.
+
+We use the standard index $J^1$ of Lemant et al.\ \cite{lemant}.
+At a vertex $v$ let $S_v$ be its subtree mass and $D_v$ the total mass
+of its strict descendants. If $v$ has $r\ge2$ positive child subtrees of
+masses $s_1,\ldots,s_r$, its local score is
+$B_v=-\sum_i (s_i/D_v)\log_r(s_i/D_v)$. A unary vertex has $B_v=0$.
+The score is $J=\sum_vD_vB_v/\sum_vD_v$, with value zero when the
+denominator vanishes. The conservative version multiplies $B_v$ by
+$D_v/S_v$ wherever the term has positive weight.
+An observation kernel $K(dy\mid x)$ may subsample a latent history,
+measure counts or reconstruct a tree. Its marginal is
+$Q_\theta(B)=\int K(B\mid x)\,P_\theta(dx)$. Additional ascertainment
+on $E$ replaces this by $Q_\theta(B\cap E)/Q_\theta(E)$ when the
+denominator is positive. Independent replicates below are independently
+enrolled populations.
+
+Classical Markov bridge theory explains why products of rates around
+cycles can survive conditioning \cite{recip}. Stadler and Steel
+established birth--death swapping symmetries of reconstructed
+phylodynamic trees \cite{stadler}. Dieselhorst and Stadler analyzed
+identifiability with hidden birth-event information in time-sampled
+trees \cite{diesel}. The common-ratio symmetry here is characterized
+on full successful histories in a constant-rate, mutation-marked model. Missing-information
+identities describe regular parametric experiments \cite{louis}.
+Multiple-spine constructions evaluate sums over branching-process
+particles \cite{spines}, and recent work gives the genealogy of
+uniform samples from multitype branching populations at fixed times
+\cite{multitype}. Our experiments stop when the total size first reaches
+$N$. The observed paths are clone ancestries, which can contain unary
+vertices and internally occupied clones. These choices determine the
+conditional laws and the finite recursions below.
+\input{sections/history}
+\input{sections/scalar}
+\input{sections/information}
+\input{sections/sampling}
+\section{Scope and reproducibility}
+These results concern a known observation kernel and explicit enrollment
+rules. When the kernel involves depth, copy number, regional selection
+or inferred topology, those variables require a joint model with the
+latent tree. Nothing in the examples estimates biological growth or death
+rates from clinical data. The public programs reproduce the integer or
+rational calculations, including full-history comparisons, independent
+cell-by-cell enumerations and the figure. The theorem map records the
+parts of the arguments checked in Lean and the steps proved in writing.
+
+\subsection*{Use of AI}
+AI assistants contributed to exploratory derivations, formalization,
+programming and writing in the source project, and to drafting,
+verification and literature checks for this edition. Independent human
+mathematical review and external peer review remain pending.
+\bibliographystyle{plain}\bibliography{references}
+\end{document}

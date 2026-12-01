@@ -1,0 +1,1 @@
+Verified 21 finite whole-tree comparisons, neutral laws and the heterogeneous geometric-atom example.

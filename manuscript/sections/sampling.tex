@@ -1,0 +1,164 @@
+\section{Ancestry of a uniform cell sample}
+Let $(n)_r=n(n-1)\cdots(n-r+1)$ here denote the falling factorial.
+At a successful stop choose an ordered uniform sample of $m$ distinct
+cells, $1\le m\le N$. Forgetting order gives the uniform unordered
+sample. For a live population $X$ and an ordered $r$-tuple $a$ of
+distinct cells let $\rho(X,a)$ be the union of paths from the root to
+their clones, labelled by clone types and by the slots of each cell at
+its vertex. Keep unary ancestors and all slots on multiply sampled
+clones. For $r=0$ use the empty tree. Define
+\[
+ U_{\ell,r}(z,A)=\E\left[{\bf1}_{\{\tau>\ell,\ Z_\ell=z\}}
+          \sum_{a}{\bf1}_{\{\rho(X_\ell,a)=A\}}\right],
+\]
+where $\ell$ counts population jumps, $\tau$ is the first absorption
+step, and $Z_\ell$ is the type-count vector. The sum is over all such
+tuples in the current live population.
+\begin{theorem}\label{th:projection}
+Orders $0,\ldots,m$ form a closed linear recursion for the law of the
+sampled clone tree at the size-$N$ stopping time. It remains closed if
+the types of unsampled ancestral clones are erased. With fixed $K,m$
+and fixed irreducible rates with $b_i,d_i>0$, the second representation
+admits approximation in total variation to any $\epsilon>0$ with a
+number of bit operations polynomial in $N,\log(1/\epsilon)$ for fixed
+rational rates.
+\end{theorem}
+\begin{proof}
+For a birth or death divide each of the following rates by the total
+$\lambda(z)$. Start orders zero and one with a single founder. Any
+birth preserves every old tuple, moving it unchanged to the new count
+vector. A death of type $i$ preserves an old tuple at rate $(z_i-s_i)d_i$,
+where $s_i$ is the number of its slots of that type. No path to a
+surviving slot changes. It remains to count new tuples containing the
+newborn. Specify its slot $q$. If its parent is in another slot, start
+from the old $(r-1)$-tuple of the surviving slots, select that parent's
+slot there and insert the newborn at the same clone or in a newly
+founded child, according to the birth channel. If its parent is outside
+the surviving slots, start from an old $r$-tuple whose last slot holds
+the parent. Keep the first $r-1$ slots, perform that birth, remove the
+parent slot and insert the newborn at $q$, retaining its ancestral
+path. In both cases multiply by the rate for the one indicated parent.
+Every tuple after every event has a unique antecedent in one of these
+three classes, giving all the updates by expectation. Erasing unsampled
+ancestral types commutes with each update because any parent used
+explicitly is then in a slot, and the population composition is retained.
+
+Absorbed order-$m$ counts at $N$ divided by $(N)_m$ give the
+unconditional successful sample masses. If after $L$ jumps their total
+is $h_L$, a bounded statistic $0\le f\le1$ with accumulated mass $I_L$
+has conditional expectation between $I_L/h$ and $(I_L+h-h_L)/h$.
+The unconditional $h$ is independently obtained from the finite type-count
+hitting equations. Kernels depending on the recorded restricted tree and
+population types act by conditional averaging of $f$.
+
+For the erased representation suppress unmarked unary sites temporarily,
+retaining edge lengths and the root. There are at most $r$ marked
+vertices, $r-1$ branch vertices and a root, hence finitely many skeletons
+and at most $2r-1$ edges. At time $L$ each length is at most $L+1$.
+For fixed $r$ there are $O_r(K^r(L+1)^{2r-1})$ possibilities per count
+vector. There are at most $\binom{N+K}{K}$ count vectors. Each update
+uses polynomially many arithmetic operations; canonicalization acts on
+at most $L+1$ nodes. Clear rational rate denominators before computing.
+All length-at-most-$L$ path denominators divide
+$(\prod_{z:\,0<|z|<N}\lambda(z))^L$ in these integer units. Each
+count is at most $(N)_r$ and the bit lengths of all exact weights
+are therefore polynomial in $N,L$ at fixed $K,r$.
+
+For a polynomial accuracy bound let $v>0$ be a right Perron vector of
+the irreducible Metzler first-moment matrix
+$A_{ij}=b_i u_iP_{ij}+{\bf1}_{i=j}[b_i(1-u_i)-d_i]$ with eigenvalue
+$\gamma$. Set $Y=zv$, $C=N\max_i v_i$, $v_*=\min_i v_i>0$.
+Up to absorption $\E(\Delta Y\mid z)=\gamma Y/\lambda(z)$ and
+$\E((\Delta Y)^2\mid z)\ge v_*^2$. If $\gamma\ge0$, $Y^2$ has
+drift at least $v_*^2$. If $\gamma<0$, use $(C-Y)^2$. Summing until
+$\tau\wedge \ell$ and taking the limit gives
+$\sup_z\E_z\tau\le B=C^2/v_*^2$. Markov's inequality restarted after
+each $D=\lceil2B\rceil$ jumps yields
+$\PP(\tau>L)\le2^{-\lfloor L/D\rfloor}$. Since
+$h\ge(\min_i b_i/(b_i+d_i))^{N-1}$, choosing
+$L=D\lceil\log_2(1/(h\epsilon))\rceil$ suffices for $0<\epsilon<1$.
+Putting the omitted conditional mass at one admissible terminal state
+then incurs total variation error at most $\epsilon$. The polynomial
+bound follows. If rates differ across models the implicit constants may
+depend on those rates.
+\end{proof}
+
+\subsection{Exact two-cell bins without a jump cutoff}
+Suppose each sampled cell of type $i$ is independently detected with
+probability $e_i$. The reported statistic uses the root and the true
+ancestral paths of the detected clones. Set a missing or singleton
+score to zero in this experiment. Two detected cells in incomparable
+clones at depths $d_1,d_2$ give score $2/(d_1+d_2)$: their last common
+ancestor contributes numerator two and every strict ancestor of each cell
+contributes one to the denominator. Comparable clones, including two
+cells of the same clone, give score zero.
+\begin{theorem}\label{th:res}
+Let $b_i\ge0$, $d_i>0$, $0\le u_i,e_i\le1$, and assume $h>0$.
+For rational parameters and any finite rational grid
+$0=t_0<t_1<\cdots<t_a=1$, the probabilities of the zero atom and all
+positive score bins $(t_{j-1},t_j]$ are exactly rational and computed
+by a finite linear system, including arbitrarily long absorbing histories.
+\end{theorem}
+\begin{proof}
+Track single-cell counts by type and depth, and ordered two-cell counts
+by both types, depth sum and relation (equal, ancestor, descendant or
+incomparable). The proof of Theorem~\ref{th:projection} gives their
+linear transfers. In a mutation birth the child's relation to an old
+partner becomes, in this order, descendant, incomparable, descendant or
+incomparable. An ordinary birth preserves the parental relation.
+A parent--child pair uses twice the parental depth or that value plus
+one. Thus each depth and depth sum may be capped at $D=\lceil2/t_1\rceil$:
+capping commutes with increment and these doubling operations,
+and positive scores at the cap all belong to the first bin.
+
+On reachable transient single and paired coordinates let $u$ now denote
+the initial coordinate vector, $T$ the nonnegative transient transfer,
+and $V$ the terminal output divided by $N(N-1)$, including both
+orders, relation and factors $e_i e_j$ for a positive score.
+Set $q=\min_i d_i/(b_i+d_i)>0$. In at most $N-1$ jumps the chain
+can die out with probability at least $q^{N-1}$ from every transient
+state. Thus $\PP(\tau>\ell)\le(1-q^{N-1})^{\lfloor\ell/(N-1)\rfloor}$
+and $\|T^\ell u\|_1\le(N-1)^2\PP(\tau>\ell)$, since the number of
+single cells plus ordered pairs is $n^2$. Each reachable coordinate $j$
+has $\eta_j e_j\le T^{r_j}u$ for some $\eta_j>0$. Positivity implies
+$\|T^\ell e_j\|_1\le\eta_j^{-1}\|T^{\ell+r_j}u\|_1$. All finitely
+many columns decay geometrically. Consequently $\rho(T)<1$ even if
+some column sums exceed one. Summing over $\ell$ gives
+$w=V(I-T)^{-1}u$, $h={\bf1}^{\top}w$ and conditional masses $w/h$.
+Every matrix entry is rational and the inverse exists.
+\end{proof}
+For neutral $N=3$ another derivation checks the infinitely many positive
+atoms. Let $p=b/(b+d)$, $v=p(1-p)$ and use constant $u,e$.
+A size-one epoch returns to one with probability $v$ or succeeds
+immediately with probability $p^2$, hence $h=p^2/(1-v)$. Conditional
+on success the number of returns has mass $(1-v)v^r$. A return adds
+one ancestral edge with probability $u/2$ independently across epochs.
+Their accumulated depth $D$ therefore has mass $(1-x)x^j$ at $j$,
+where $x=(vu/2)/(1-v+vu/2)$. The terminal fork, sampling its daughters
+and detecting them have combined probability $u^2e^2/6$. Conditional
+on positive output the score is $1/(1+D)$. This support is infinite
+when $b,d,u,e>0$.
+
+In the cutoff implementation every rounded bin mass $w_j$ and extinction
+mass $f$ is a lower bound, by positivity. Thus
+$\ell_j=w_j/(1-f)$ is a lower bound on each conditional bin probability,
+with total residual $\epsilon=1-\sum\ell_j$. At $R$ replicates the
+corresponding multinomial lower masses have residual
+$1-(\sum\ell_j)^R$. For joint lower laws $p,q$ with residuals
+$\epsilon_0,\epsilon_1$, optimize $q\phi$ subject to
+$p\phi\le\alpha$, $0\le\phi\le1$ by likelihood-ratio ordering.
+This yields upper power $q\phi+\epsilon_1$; scaling the rule until
+$p\phi+\epsilon_0\max\phi\le\alpha$ yields attainable lower power.
+The constant randomized test also attains $\alpha$. If singleton
+score bins have alternative mass at least $z$, the gap between optimal
+unbinned and binned power is at most $1-z^R$, by accepting whenever
+any observed bin contains multiple possible scores.
+
+For example, take $K=2$, start at the first type, let the rows of $P$
+be $(1/2,1/2),(1/3,2/3)$, $u_i=1/N$ and $e=(.9,.75)$.
+Compare $b=(1,1),d=(1/5,1/5)$ with $b=(1,2),d=(1/5,1/3)$.
+At $N=64$, 240 jumps, grid $0,1/2,2/3,1$, $R=8$ and $\alpha=.05$,
+the optimal binned power lies between $0.055591742499$ and
+$0.055591743740$. The full-score upper bound is $0.056014692509$.
+Thus the rarity of a detected incomparable pair limits even the best
+calibrated score test in this experiment.

@@ -1,0 +1,103 @@
+\section{What a successful history identifies}
+Let $z_i$ be the number of live cells of type $i$, set
+$\lambda(z)=\sum_i z_i(b_i+d_i)$ and write $h(z)=\PP_z(H)$. Each
+recorded event specifies its kind, parental type and newborn type or
+the type lost. Mutations are distinguished from ordinary births.
+One experiment records all waiting times in known units. The other
+records only event order. Both have aligned type labels.
+\begin{theorem}\label{th:history}
+Suppose $N\ge3$, $b_i,d_i>0$, $0<u_i<1$, and every type is reachable
+from $i_0$ by positive mutation edges. Two parameter sets give the same
+clocked successful-history law if and only if they have the same $u,P$
+and either identical rates, or a common $q>0$ with $d_i=q b_i$ and
+$(b'_i,d'_i)=(d_i,b_i)$ for every $i$. Without clocks the equivalence
+class also allows a common positive rescaling of all rates.
+\end{theorem}
+\begin{proof}
+For an event channel $e:z\to y$ of raw intensity $a_e(z)$, the
+conditioned intensity is $a_e(z)h(y)/h(z)$. First-step decomposition
+gives $\sum_e a_e(z)h(y)=\lambda(z)h(z)$, so the holding rate is still
+$\lambda(z)$. Equality of path laws implies equality of the conditional
+next-step laws after every positive-probability prefix. This also holds
+when the waiting times are recorded, by conditioning on the discrete
+event prefix before examining the next holding time and channel.
+Every singleton $e_i$ is reachable before absorption: along a directed
+type path, mutate to the next type and kill the old cell at each step.
+Fill to $N-1$ with ordinary births. Along an edge $i\to j$ with $i\ne j$,
+a mixed penultimate population is similarly reachable by preserving the
+two cells and then filling from either. Each prefix has positive
+conditional probability because it admits an all-birth continuation.
+
+In a penultimate state all birth channels have $h(y)=1$. Thus their
+raw intensities have one common ratio between parameters, also for
+untimed observations since $\lambda(z)$ is common to all channels
+within a state. Pure states yield a factor for each $i$, mixed states
+identify it across a mutation edge, and reachability gives a single
+$t>0$. The zero channels agree. Summing the channels and normalizing
+their marked proportions yields $b'_i=t b_i$, $u'=u$, $P'=P$.
+
+For clocked histories use the loop $e_i\to2e_i\to e_i$ consisting of
+an ordinary birth and a death. Across its two conditional intensities
+the $h$ factors cancel. Hence $d'_i=d_i/t$. Equality of the holding
+rate at $e_i$ gives $(t-1)(tb_i-d_i)=0$ for every $i$. If $t\ne1$,
+all death-to-birth ratios coincide and the two rates are interchanged.
+
+For untimed observations write
+$z_i^*=(b'_i+d'_i)/(t(b_i+d_i))$. The pure loop now yields
+$d'_i/d_i=t(z_i^*)^2$, as both jump denominators change by $t z_i^*$.
+For a positive heterotypic edge, use the mutation birth
+$e_i\to e_i+e_j$ followed by death of the new type. This gives
+$(z_j^*)^2=z_i^* z_{ij}^*$ with $z_{ij}^*$ the average of
+$z_i^*,z_j^*$ weighted by $b_i+d_i,b_j+d_j$. If $z_j^*>z_i^*$,
+the right side is strictly below the left, and if $z_j^*<z_i^*$
+it is strictly above. Thus all factors equal one $z^*>0$ and
+$(z^*-1)(d_i z^*-b_i)=0$. The possibilities are common scaling
+by $t$, or interchange followed by common scaling by $t z^*$.
+
+Conversely common scaling preserves jump probabilities. Under interchange
+with common ratio $q$ each birth intensity is multiplied by $q$ and
+each death intensity by $q^{-1}$. The holding rates stay fixed. On
+every successful path births exceed deaths by $N-1$, so the full
+likelihood is multiplied by the same $q^{N-1}$, including the case
+of recorded individual parents and waiting times. Conditioning on $H$
+cancels the factor.
+\end{proof}
+The unconditional success probability separates the two orientations
+when $q\ne1$. It is $(1-q)/(1-q^N)$ for the embedded nearest-neighbor
+walk, with value $1/N$ at $q=1$, and interchange multiplies it by
+$q^{N-1}$. A single calibrated founder waiting-time mean determines
+the common clock scale. At $N=2$ the loops in the proof lie outside
+the transient states. Concealing same-type clone founding retains only
+$u_iP_{ij}$ for $j\ne i$: choose any admissible $u'_i$ at least their
+row sum, divide these products by $u'_i$, and assign the remaining
+mass to $P'_{ii}$. These changes preserve even unconditioned type paths.
+
+\begin{proposition}\label{th:first}
+If all initiated populations are included and $N\ge4$, the subdistribution
+of first mutation time (including a mutation on the successful last
+birth) identifies the founder's $b,d,u$ when $bu>0$. Reporting the
+new type also identifies its transition row.
+\end{proposition}
+\begin{proof}
+Set $c=b(1-u)$, $\nu=bu$, $a=c-d-\nu$. In the unbounded process the
+first-mutation CDF $F$ solves $F'=\nu+aF-cF^2$, $F(0)=0$. Indeed after
+an ordinary birth the two cells evolve independently and the no-mutation
+probability satisfies $(1-F)'=d-(c+d+\nu)(1-F)+c(1-F)^2$.
+Disagreement with the stopped CDF by time $t$ requires $N-1$ ordinary
+births and at least one later mutation. Rates before the $N$th event
+are bounded, so the difference is $O(t^N)$. The stopped chain for this
+event has a finite generator and its CDF is analytic at zero. The
+first three derivatives are therefore $\nu,a\nu,a^2\nu-2c\nu^2$.
+They uniquely give $\nu,a,c$, then $d=c-\nu-a$, $b=c+\nu$ and
+$u=\nu/b$. The first marked birth draws its type from the founder row.
+\end{proof}
+For a separate clock comparison, observe a linear birth--death family at
+age $t>0$, including extinctions. The count law identifies $(bt,dt)$:
+write $p_0=\PP(Z(t)=0)$ and $w=\PP(Z(t)=1\mid Z(t)>0)$. The standard
+birth--death generating function \cite{cheek} gives
+$p_0/(1-w)=d/b$, $\E Z(t)=e^{(b-d)t}$. These determine $bt,dt$ if
+$b\ne d$. If $b=d$, $w=(1+bt)^{-1}$. Conversely common time rescaling
+preserves this law. With two paired observations a known interval apart,
+the stratum with first count one gives the law at a known age, identifying
+both rates. An independent calibrated Poisson clock of rate $\eta$ on
+the observed interval instead gives its age by $\E D/\eta$.

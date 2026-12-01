@@ -1,0 +1,2 @@
+hit_at_null=0.996093809 hit_at_alternative=0.998046886
+read_information=0.489098332 NP_power_R8=0.428622748

@@ -1,0 +1,142 @@
+\section{Information under prescribed observation rules}
+For simple laws $Q_0,Q_s$ the randomized likelihood-ratio test is
+optimal. Write $\rho$ for the affinity, the integral of the geometric
+mean of the two densities. Take $0<\alpha,\beta<1$ with
+$\alpha+\beta<1$. At $R$ independent replicates their affinity is
+$\rho^R$. Cauchy--Schwarz on the sum and difference of the square-root
+densities gives $\|Q_s^R-Q_0^R\|_{\TV}\le\sqrt{1-\rho^{2R}}$.
+Any test with errors $\alpha,\beta$ requires this distance to be at
+least $1-\alpha-\beta$. Conversely, reject for likelihood ratio above
+$t=\beta/\alpha$, including alternative-only outcomes. The errors are
+at most $\rho^R/\sqrt{t}$ and $\rho^R\sqrt{t}$ by integrating over
+the two decision regions. Thus, for $0<\rho<1$,
+\[
+ \rho^{2R}\le1-(1-\alpha-\beta)^2\quad\hbox{is necessary},\qquad
+ \rho^R\le\sqrt{\alpha\beta}\quad\hbox{is sufficient}.
+\]
+At affinity one the laws coincide and at zero one observation suffices.
+
+On common positive finite support, for differentiable latent masses
+$p_s(x)$ and a parameter-independent kernel $K(y\mid x)$, differentiating
+$q_s(y)=\sum_x p_s(x)K(y\mid x)$ gives
+$S_Y=\E[S_X\mid Y]$ at $s=0$, where $S=\partial_s\log p_s|_0$.
+Total variance gives the missing-information identity \cite{louis}
+\[
+ I_X-I_Y=\E\Var(S_X\mid Y).
+\]
+For regular smooth finite-support models with fixed design and $I_Y>0$,
+Taylor expansion at $s=h/\sqrt R$ gives log likelihood ratio
+$hR^{-1/2}\sum_{i=1}^R S_{Y_i}-h^2 I_Y/2+o_P(1)$ under the null.
+The remainder follows from bounded derivatives on a compact interior
+neighborhood and $R^{-1}\sum\partial_s^2\log q_0\to-I_Y$.
+The standard one-sided local power is
+$1-\Phi(z_{1-\alpha}-h\sqrt{I_Y})$ \cite{vdv}.
+The replicate count here refers to independent populations.
+For a fully specified neutral simulator and a prespecified extreme-tail
+statistic $D$, $B$ independent replications give the conservative
+Monte Carlo rank $p=(1+\#\{j:D_j\ge D_0\})/(B+1)$ by exchangeability
+of the observed and simulated statistics, including ties. Simulations
+must implement the same enrollment and observation as the data.
+If each nuisance-specific $p_\eta$ is valid, a measurable supremum
+over the null parameters is valid by domination at the true parameter
+\cite{dufour}.
+
+\begin{theorem}\label{th:info}
+In a pure-birth experiment start at population size $k$, $2\le k<N$,
+with one member of a marked clone and $k-1$ background cells. Each
+descendant inherits its parent's mark. Background cells divide at rate
+$b$ and marked cells at $b(1+s)$. Stop at $N$. Put
+$L=N-k$, $H_k=\sum_{n=k}^{N-1}n^{-1}$. The neutral Fisher information
+for $s$ in the parent-color sequence, in the complete timed history,
+and in the terminal marked count $X$ is, respectively,
+\[
+ \frac{k-1}{k(k+1)}(L+H_k),\qquad L/k,\qquad
+ \frac{N(k-1)}{L(k+1)}H_k^2 .
+\]
+For any finite readout $Y$ obtained from $X$ by a fixed kernel,
+$I_Y=(kH_k/L)^2\Var(\E[X\mid Y])$. The tree balance is identically
+zero. In the sampling model below a single read retains a fraction
+$L/[N(k+1)]$ of the endpoint information.
+\end{theorem}
+\begin{proof}
+Write $U_n=X_n/n$, and let $I_n$ indicate that the next parent is marked.
+The conditional probability of this event is
+$(1+s)X_n/(n+sX_n)$, giving neutral score increment $I_n-U_n$.
+It has zero conditional mean, so the increments are orthogonal and the
+information is $\sum_n \E[U_n(1-U_n)]$. Under neutrality $U_n$ is a
+martingale and
+\[
+ \E[U_{n+1}(1-U_{n+1})\mid X_n]
+   =(1-(n+1)^{-2})U_n(1-U_n).
+\]
+The product from $k$ to $n-1$ is $k(n+1)/[n(k+1)]$,
+giving the first formula. For a recorded holding time $T_n$ the added
+score is $U_n(1-bnT_n)$. The normalized holding times are independent
+standard exponentials, independent of the color sequence at neutrality.
+This adds $\sum_n\E U_n^2$ to the information, for a total
+$\sum_n\E U_n=L/k$.
+
+Conditional on $X=x$, each neutral color order with $x-1$ marked births
+is equally likely, since its numerator in the product likelihood
+depends only on the final counts. Hence
+$\E[X_n\mid X=x]=1+(n-k)(x-1)/L$. Averaging the sequence score gives
+$S_X(x)=(kH_k/L)(x-N/k)$. Counting orders yields
+$\PP(X=x)=\binom L{x-1}(1)_{x-1}(k-1)_{L-x+1}/(k)_L$, with
+rising factorials. This beta-binomial law has variance
+$L(k-1)N/[k^2(k+1)]$, obtained by mixing $L$ independent Bernoulli
+draws over a $\mathrm{Beta}(1,k-1)$ success probability. This proves the
+endpoint information and conditional projection onto $Y$.
+
+If $m$ distinct terminal cells are chosen uniformly, their marked count
+$A$ is hypergeometric $(N,x,m)$. Given $A$ take $D$ independent pooled,
+error-free marker reads with success probability $A/m$. This composes
+two finite kernels. For $D=1$, $Y\mid X$ is Bernoulli with success
+probability $X/N$ and the neutral marginal is $1/k$. Its derivative
+is $\E[X S_X]/N=(kH_k/L)\Var(X)/N$, giving
+$I_Y=H_k^2(k-1)/(k+1)^2$. The same calculation applies at
+$m=1$, $D\ge1$, where the outcome reveals the one sampled mark.
+The ratio follows. The underlying clone tree has at most one edge.
+\end{proof}
+If the calibrated duration $T=\sum T_n$ after appearance of the mark is
+recorded, $X$ and $T$ are independent under neutrality. The two centered
+conditional score projections onto $X$ and $T$ are orthogonal, so
+$I_{(X,T)}\ge I_X+I_T$. The derivative of $\E_s T$ is $-H_k/(bk)$
+at zero: $\E_s T=\sum_n\E_s[b(n+sX_n)]^{-1}$ and at neutrality the
+integrand is constant in the color history. Since
+$\Var_0 T=b^{-2}\sum n^{-2}$, the score covariance inequality gives
+$I_T\ge H_k^2/(k^2\sum n^{-2})$. If just one birth remains, the marked
+count and duration together determine the parent color and its holding
+time, attaining the full timed information.
+\begin{figure}[htb]
+\centering\includegraphics[width=.88\linewidth]{figures/information.pdf}
+\caption{Neutral Fisher information for a marked clone in populations
+stopped at 48 cells. Each row gives its initial appearance size $k$,
+the number $m$ of sampled cells, and the number $D$ of pooled reads.
+The two points are calculated from the endpoint law and the read kernel.}
+\label{fig:info}
+\end{figure}
+
+Allow now common death rate $d>0$ with $b=1$. The transient generator
+$G_s$ on states $(n,x)$ has jump rates $(1+s)x,n-x,dx,d(n-x)$ for
+marked and background births and deaths. From $(k,1)$, expected
+occupancies solve $(-G_s)^{\top}v=e_{(k,1)}$. Positivity of
+death rates gives a uniform positive chance to be absorbed in $N-1$
+jumps, so the inverse exists. Multiply occupancy times by the boundary
+jump rates and sum to obtain success masses by terminal count. Normalize
+by their sum. Differentiating the same finite linear system and the
+success normalizer gives the actual conditional score. With $N=12$,
+$k=4,m=6,D=4,d=1/4,R=8$ and $\alpha=.05$, the exact likelihood-ratio
+calculation for $s=1$ gives power $0.428622748$ to nine decimal places.
+The balance score alone has maximal power $.05$.
+
+Two further upper bounds illustrate the role of mutation timing.
+With no deaths and common independent mutation probability $u$,
+at most one mutation forces $J=0$. The score laws share zero mass at
+least $\PP(\operatorname{Bin}(N-1,u)\le1)$, hence their total
+variation is at most $\binom{N-1}2u^2$. For the marked-clone experiment,
+the per-step divergence of the neutral Bernoulli $U_n$ from the
+alternative is $\log(1+sU_n)-U_n\log(1+s)\le U_n(s-\log(1+s))$
+for $s>0$. The chain rule for relative entropy and Pinsker's inequality
+give an upper power bound of
+$\alpha+\sqrt{R(N-k)(s-\log(1+s))/(2k)}$ under any further fixed
+observation kernel of the parent-order history.

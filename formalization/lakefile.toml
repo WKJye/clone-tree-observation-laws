@@ -1,0 +1,12 @@
+name = "P06Archive"
+version = "0.1.0"
+defaultTargets = ["P06"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "P06"
+roots = ["Broom.Model", "Broom.Tree", "ExtensionAtomDecision", "ExtensionBirthDeath", "ExtensionCloneEntropy", "ExtensionConditionalHit", "ExtensionDetectionBounds", "ExtensionEvolution", "ExtensionExtrema", "ExtensionFeatureResolvent", "ExtensionFirstHitProbability", "ExtensionFisherScore", "ExtensionForkExperiment", "ExtensionForkTest", "ExtensionHistoryDensity", "ExtensionHistoryReach", "ExtensionInference", "ExtensionInferenceCalibration", "ExtensionObserved", "ExtensionPairScore", "ExtensionSampleProjection", "ExtensionThreeCell", "ExtensionTypedCycles", "ExtensionUrnScore", "P06", "WeightedBroom"]

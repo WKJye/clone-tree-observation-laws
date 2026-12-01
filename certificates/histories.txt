@@ -1,0 +1,4 @@
+Verified first-mutation time inversion in 32 finite chains.
+N=3: all 3240 parameter pairs satisfy both the timed and untimed equivalence criteria.
+N=4: all 3240 parameter pairs satisfy both the timed and untimed equivalence criteria.
+Verified the distinct 8/15 and 1/15 success rates and exact equivalence after concealing same-type mutation marks.

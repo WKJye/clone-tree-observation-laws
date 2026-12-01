@@ -1,0 +1,135 @@
+\section{Complete scalar laws at three cells}
+We now retain only $J$ at a successful three-cell endpoint. In this
+section $d_i>0$, $b_i\ge0$, $0\le u_i\le1$ and the founder has positive
+probability of success. Put $t_i=b_i+d_i$, $s_i=b_i(1-u_i)/t_i$ and
+$m_{ij}=b_i u_iP_{ij}/t_i$. Let $e$ be the row selecting the founder.
+Define a diagonal matrix $A_0$, a matrix $A_1$ and two columns by
+\begin{align*}
+ (A_0)_{ii}&=s_i d_i/t_i+\sum_j m_{ij}d_j/(t_i+t_j),&
+ (A_1)_{ij}&=m_{ij}d_i/(t_i+t_j),\\
+ f_i&=\sum_j m_{ij} b_i u_i/(t_i+t_j),&
+ g_i&=s_i b_i/t_i+\sum_j m_{ij}(b_i+b_j)/(t_i+t_j).
+\end{align*}
+\begin{theorem}\label{th:scalar}
+The success probability is $h=e(I-A_0-A_1)^{-1}g$. The whole-tree
+score has mass $a_D$ at $2/(2+3D)$ for $D=0,1,\ldots$ and all
+remaining mass at zero, where
+\[
+ F(z)=\sum_{D\ge0}a_D z^D=e(I-A_0-zA_1)^{-1}f/h.
+\]
+Two models with $K,K'$ types have identical conditional score laws if
+and only if their first $K+K'$ coefficients agree.
+\end{theorem}
+\begin{proof}
+Each return from one cell to one consists of a birth and a death.
+Deleting extinct side branches leaves a root path ending at the sole
+survivor. An ordinary birth, or a mutation whose newborn dies, leaves
+its depth unchanged; a mutation followed by death of the parent adds one
+edge and leaves type $j$. Their probabilities are $A_0,A_1$.
+A final pair of births succeeds with probability $g_i$. It produces a
+fork exactly when both births mutate and both have the initial cell as
+parent, with probability $f_i$. The fork contributes numerator 2 and
+denominator 2, and each of its $D$ strict ancestors adds 3 to the
+denominator. The conservative score at that endpoint is $2J/3$.
+The row sums of the return matrix are at most $\max_i b_i/t_i<1$.
+The matrix geometric series thus converges for $0\le z\le1$. Summing
+all return words followed by a successful ending, charging one power
+of $z$ per depth increment, proves the formulas.
+
+Set $T=(I-A_0)^{-1}A_1$ and $w=(I-A_0)^{-1}f$. Then $a_D=eT^D w/h$.
+By the adjugate formula the numerator and denominator degrees of $F$
+are at most $K-1,K$, with nonzero constant denominator. The numerator
+of the difference of two such functions has degree at most $K+K'-1$.
+If its Taylor series vanishes through that degree, the numerator
+vanishes identically. Distinct depths give distinct positive outputs
+and their total determines the zero mass.
+\end{proof}
+The positive moments are $\sum_D a_D[2/(2+3D)]^r$. For $r>0$, truncation at depth $d$ incurs an error at most
+$(F(1)-\sum_{D=0}^d a_D)[2/(2+3(d+1))]^r$.
+
+For common $b,d,u$ let $p=b/(b+d)$ and $v=p(1-p)$. The return
+calculation reduces to
+\[
+ F(z)=\frac{u^2}{2}\frac{1-v}{1-v+(vu/2)(1-z)}.
+\]
+For $b,d,u>0$ the neutral law identifies precisely $u,v$, since
+$F(1)=u^2/2$ and $F'(1)/F(1)=vu/[2(1-v)]$. It therefore preserves the
+ambiguity $p\leftrightarrow1-p$. At $u=0$ it is concentrated at zero.
+An actual selective system can have the same law. Take two types
+with $(b,d)=(21,7),(12,4)$ and mutation probabilities $143/504,143/420$,
+with every mutation switching type. Start with the first type. Substitution
+gives $h=9/13$ and
+\[
+ T=\begin{pmatrix}0&1/25\\1/36&0\end{pmatrix},\qquad
+ w=(143/4200,143/5040)^{\top}.
+\]
+Since $Tw=w/30$, $F(z)=(1859/37800)/(1-z/30)$. The neutral choices
+$u_*=\sqrt{1859/18270}$ and $v_*=2/(29u_*+2)$ yield the same $F(1)$
+and the same geometric ratio. Here $u_*>6/29$, so $0<v_*<1/4$ and
+there is a supercritical neutral realization. Rates and entire scalar
+laws in this example can be compared with rational arithmetic before
+solving the one-dimensional neutral parametrization.
+
+\section{Detection with unknown mutation probability}\label{sec:fork}
+First condition on the initial two events both being births. Suppose
+the founder clone gives birth at rate $b$, new clones at rate $ab$,
+every cell has the same death-to-birth ratio $q\ge0$ and every birth
+mutates with probability $0<u<1$. The enrollment probability
+$(1+q)^{-2}$ is common to all $a,u$. The mutation count $M$ is
+binomial $(2,u)$. Conditional on $M=2$, the probability of a fork is
+$w=(1+a)^{-1}$, since the second parent is chosen between two cells.
+The shape determines $M$ and the fork indicator, while $J$ is just the
+fork indicator. Unlabelled abundance counts determine $M$ alone.
+Thus the score law identifies only $u^2/(1+a)$, abundance alone identifies
+$u$, and their joint record or the full rooted shape identifies $u,a$.
+With $m$ cells observed uniformly without replacement and true ancestors
+retained, a fork survives exactly when both daughter cells are drawn,
+so its probability is $m(m-1)u^2/[6(1+a)]$.
+If $u$ is known and $m\ge2$, write $p_s$ for this probability with
+$a=1+s$. The positive count $G$ in $R$ independent cases has the
+$\operatorname{Bin}(R,p_s)$ law. For all $s>0$ the likelihood ratio
+decreases with $G$, so the same lower-tail test is most powerful.
+Take $c$ with $\PP_0(G<c)\le\alpha\le\PP_0(G\le c)$, reject below
+$c$ and reject at $c$ with probability
+$\lambda=(\alpha-\PP_0(G<c))/\PP_0(G=c)$. Its exact power is
+$\PP_s(G<c)+\lambda\PP_s(G=c)$. At $m=1$ all scores are zero.
+
+\begin{theorem}\label{th:fork}
+For any $a>1$, every $u\in(0,1)$ and every number of independent
+replicates $R$, the score-only law agrees with a neutral law.
+A level-$\alpha$ test valid at every neutral $u$ therefore has power
+at most $\alpha$ at that alternative. With full shapes the following
+test is most powerful among all tests of size exactly $\alpha$ at
+every neutral $u$, simultaneously for all $u$ at the specified $a$.
+\end{theorem}
+\begin{proof}
+The matching neutral mutation probability is $u\sqrt{2/(1+a)}$.
+For full shapes let $T$ count all mutations, $C$ the number of
+double-mutation populations and $G$ the number of forks. Then
+$T\sim\operatorname{Bin}(2R,u)$. Conditional on $T=t$, every placement
+of $t$ success marks on the $2R$ births is equally likely, so
+\[
+ \PP(C=k\mid T=t)=
+ \frac{\binom Rk\binom{R-k}{t-2k}2^{t-2k}}{\binom{2R}t},
+ \qquad G\mid C,T\sim\operatorname{Bin}(C,w).
+\]
+Only feasible $k$ enter the expression. At fixed $t$ allocate rejection
+probability in decreasing order of $(2w)^G[2(1-w)]^{C-G}$, randomizing
+at the threshold. A test whose neutral size equals $\alpha$ at every
+$u$ has that size at every $t$: subtract $\alpha$, average over $T$,
+divide by $(1-u)^{2R}$ and compare coefficients of the resulting
+zero polynomial in $u/(1-u)$. The conditional Neyman--Pearson lemma
+\cite{np} gives maximal power stratum by stratum. Mixing over $T$ proves
+the claim.
+\end{proof}
+At $a=1$, the selection score vanishes unless $M=2$, and there its two
+values are $-1/2,1/2$ with equal probability. Its covariance with the
+mutation score, a function of $M$, is zero. The efficient information is
+therefore $u^2/4$. Given $C$, a one-sided binomial test of the fork count
+has level $\alpha$; $C/R\to u^2$ and at $a=1+s$ we have
+$w=1/2-s/4+O(s^2)$. Thus its limiting power at $s=h/\sqrt R$ is
+$1-\Phi(z_{1-\alpha}-hu/2)$, the regular efficient bound. If
+$Ru^2\to0$, the probability of observing any double mutation is at most
+$Ru^2$, so even shapes have asymptotically no power gain against a
+fixed $a$. For $R=8$, $u=1/2$, $a=2$ and $\alpha=0.05$, the exact
+similar-test power is approximately $0.108249750$.

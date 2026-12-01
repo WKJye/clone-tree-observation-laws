@@ -1,0 +1,1 @@
+27 pure-birth designs: path and endpoint information, two read limits, and four rates. Finite sampling, product NP, positive death and nuisance-conditioned fork tests passed.

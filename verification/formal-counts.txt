@@ -1,0 +1,26 @@
+ExtensionEvolution: 20 theorems
+ExtensionBirthDeath: 29 theorems
+ExtensionFirstHitProbability: 15 theorems
+Broom.Model: 8 theorems
+Broom.Tree: 60 theorems
+WeightedBroom: 63 theorems
+ExtensionExtrema: 92 theorems
+ExtensionCloneEntropy: 27 theorems
+ExtensionPairScore: 42 theorems
+ExtensionThreeCell: 27 theorems
+ExtensionAtomDecision: 5 theorems
+ExtensionTypedCycles: 46 theorems
+ExtensionInference: 45 theorems
+ExtensionInferenceCalibration: 32 theorems
+ExtensionObserved: 19 theorems
+ExtensionHistoryReach: 27 theorems
+ExtensionConditionalHit: 2 theorems
+ExtensionHistoryDensity: 12 theorems
+ExtensionFisherScore: 4 theorems
+ExtensionUrnScore: 29 theorems
+ExtensionForkTest: 8 theorems
+ExtensionForkExperiment: 12 theorems
+ExtensionDetectionBounds: 13 theorems
+ExtensionFeatureResolvent: 11 theorems
+ExtensionSampleProjection: 15 theorems
+663 theorems across 25 mathematical modules passed the axiom audit.

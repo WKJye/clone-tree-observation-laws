@@ -14,3 +14,18 @@ The source is the committed `WKJye/broom-tree-proofs` snapshot `d351da7e89af23a1
 The exposition organizes the results by what is observed at stopping. Its different three-cell experiments retain their own ascertainment rules. The full-history laws condition on all successful histories. The exact similar test selects the distinct cohort with two initial births. Rare-mutation continuum models, general long-run clone evolution and fitted biological case studies are separate projects.
 
 The original work used AI for proof exploration, mathematical derivations, formalization, programming and verification. The English paper, updated literature comparison, figure and renewed checks used AI assistance. KJye Wang is the sole listed author. The results have not undergone external human peer review.
+
+## Public archive
+
+GitHub first published this repository on 2026-12-01T18:13:44Z (UTC). The archived edition uses [commit dc9c0bd31d7932158989a1dcf2d95631efc3753a](https://github.com/WKJye/clone-tree-observation-laws/commit/dc9c0bd31d7932158989a1dcf2d95631efc3753a). Zenodo published the record on 2026-12-01T18:28:30.363427+00:00 (UTC). [Version DOI](https://doi.org/10.5281/zenodo.24727195) · [Concept DOI](https://doi.org/10.5281/zenodo.24727194)
+
+| Public deposit file | SHA-256 | Bytes |
+|---|---|---:|
+| P06-v0.1.pdf | `cb3f99c1e0bb0c51a0a2599d90198eaa29b5e8264a2408b611b6ff404790bdae` | 157830 |
+| RIGHTS.txt | `fbce3d374b31d4c9cdaf5f6bbb950ab5e9ea721c17512f7a293562306120edc7` | 2332 |
+| SHA256SUMS.txt | `f41312a8df6d2b43a6e6a1790302a013c5d102b8b1d596bb51733f6d44bfb500` | 259 |
+| clone-tree-observation-laws-v0.1.zip | `0e37133dac8a9075c23cace2239e91bb4a2120b191cdb4ad390d77a75acb87d6` | 331039 |
+
+## Related research records
+
+[Evolution up to the population hitting time](https://github.com/WKJye/clone-tree-evolution-limits/commit/7c190152c5d5c29af2567e82ceff0ef0abc7559a)

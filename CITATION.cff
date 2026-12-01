@@ -9,8 +9,9 @@ version: "0.1"
 date-released: "2026-12-02"
 repository-code: "https://github.com/WKJye/clone-tree-observation-laws"
 license-url: "https://github.com/WKJye/clone-tree-observation-laws/blob/main/LICENSE"
+doi: "10.5281/zenodo.24727195"
 preferred-citation:
-  type: report
+  type: unpublished
   title: "Identifiability, Information Loss, and Sampling Laws for Stopped Clone Trees"
   authors:
     - family-names: Wang
@@ -18,4 +19,7 @@ preferred-citation:
   year: 2026
   version: "0.1"
   date-released: "2026-12-02"
-  url: "https://github.com/WKJye/clone-tree-observation-laws"
+  doi: "10.5281/zenodo.24727195"
+  url: "https://doi.org/10.5281/zenodo.24727195"
+  publisher:
+    name: Zenodo
